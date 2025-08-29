@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <appSettings>
+    <!-- =========================================================
+         1) HEADER & DATA REGION
+         
+         HeaderStartRow / HeaderRowCount / DataStartRow memakai
+         indeks BARIS 1-BASED (seperti tampilan Excel).
+         - Jika HeaderStartRow/HeaderRowCount dikosongkan (""), 
+           akan jatuh ke default: 1 baris header mulai baris 1.
+         - DataStartRow default minimal = HeaderStartRow + HeaderRowCount.
+         - HeaderSource:
+             "first"                 -> pakai header dari file input pertama
+             "file:<nama.ext>"       -> pakai header dari file bernama itu
+        ========================================================= -->
+    <add key="HeaderStartRow" value="1" />
+    <add key="HeaderRowCount" value="2" />
+    <add key="DataStartRow" value="3" />
+    <add key="HeaderSource" value="first" />
+    <!-- =========================================================
+         2) TANGGAL (DATE) HANDLING
+         
+         - DateIndex: indeks KOLOM 0-BASED pada data yang berisi tanggal.
+         - DateFormat: format KELUARAN (normalize) yang akan ditulis ke file.
+           Untuk .xlsx, kolom tanggal akan ditulis sebagai NUMBER + style.
+         - DateFormats: (opsional) daftar FORMAT INPUT yang didukung (prioritas),
+           pisahkan dengan ';'. Berguna jika input bervariasi.
+         - DateOrder: (opsional) Auto|YMD|DMY|MDY -> fallback urutan saat
+           semua pola DateFormats gagal. 
+         - EnsureUniqueDate: true untuk deduplikasi berdasarkan nilai kolom tanggal.
+        ========================================================= -->
+    <add key="DateIndex" value="" />
+    <add key="DateFormat" value="yyyy/MM/dd-HH:mm:ss:fff" />
+    <add key="DateFormats" value="yyyy/MM/dd-HH:mm:ss:fff;yyyy-MM-dd HH:mm:ss.fff;dd/MM/yyyy HH:mm:ss;MM/dd/yyyy HH:mm:ss" />
+    <add key="DateOrder" value="Auto" />
+    <add key="EnsureUniqueDate" value="true" />
+    <!-- =========================================================
+         3) PRIMARY KEY / UNIQUE (OPSIONAL, OVERWRITE EnsureUniqueDate)
+         
+         - EnsureUniqueKey: true untuk pakai key unik berbasis KOLOM tertentu.
+         - UniqueKeyColumns: daftar indeks kolom 0-BASED, pisahkan koma.
+           Contoh: "2,5" -> gabungan kolom #2 dan #5 jadi primary key unik.
+         - Jika EnsureUniqueKey=true & UniqueKeyColumns terisi,
+           maka deduplikasi PAKAI key ini (bukan DateIndex).
+        ========================================================= -->
+    <add key="EnsureUniqueKey" value="true" />
+    <add key="UniqueKeyColumns" value="2" />
+    <!-- =========================================================
+         4) FILTERS
+         
+         - Filters: tulis dengan format 0-BASED dan gunakan tanda kutip ganda
+           di dalam value, misalnya:
+             '2="PS21";3="OP01"'
+           Perhatikan:
+             * Seluruh string dibungkus SINGLE QUOTE (') supaya " tidak konflik XML.
+             * Pisahkan beberapa filter dengan ';'
+           Mode:
+             FilterMode = exact | contains | startsWith
+           Contoh:
+             exact     -> 2="PS21"
+             contains  -> 2="PS"   (akan cocok "PS21", "XPSY", dst.)
+             startsWith-> 2="PS"   (harus diawali "PS")
+        ========================================================= -->
+    <add key="Filters" value="" />
+    <add key="FilterMode" value="exact" />
+    <!-- =========================================================
+         5) SELEKSI KOLOM OUTPUT (PROYEKSI)
+         
+         - SelectedColumns: daftar indeks kolom 0-BASED, pisahkan koma.
+           Kosong = semua kolom diambil.
+           CATATAN PENTING: Kolom tanggal (DateIndex) SELALU diikutkan,
+           walaupun tidak disebut di daftar ini.
+           Contoh:
+             ""            -> ambil semua kolom
+             "1,2,32,33"   -> ambil kolom 1,2,32,33 + DateIndex
+        ========================================================= -->
+    <add key="SelectedColumns" value="" />
+    <!-- =========================================================
+         6) CLEANING (DATA SAJA, HEADER TIDAK DIUBAH)
+         
+         - DeleteSymbolsDataRow: daftar karakter yang DIHAPUS dari setiap sel DATA.
+           Contoh default "[]{}'":
+           - Input:  [2025/07/02-00:02:18:509] -> akan jadi 2025/07/02-00:02:18:509
+           - Ini membantu parsing tanggal & kebersihan data.
+           Tambahkan karakter lain sesuai kebutuhan, tanpa pemisah.
+        ========================================================= -->
+    <add key="DeleteSymbolsDataRow" value="[]{}'" />
+    <!-- =========================================================
+         7) OUTPUT & PENAMAAN
+         
+         - OutputFormat: xlsx | csv
+         - OutputBaseName: WAJIB diisi di UI sebelum merge (biarkan kosong di config).
+         - OutputDirectory: folder output (akan dibuat jika belum ada).
+         - DefaultPeriodMode: Monthly | Weekly
+           * Monthly -> 1 file per bulan
+           * Weekly  -> auto split per minggu (Senin–Minggu) => banyak file
+         Penamaan file:
+           Monthly:  <MMM>.<yyyy>-<Base>-<Calc>.ext
+           Weekly :  <MMM>.<yyyy>-<Base>-<Calc>-Wn.ext
+         Keterangan:
+           <Calc> adalah OnlyMerge | Sum | Average | Min | Max
+        ========================================================= -->
+    <add key="OutputFormat" value="xlsx" />
+    <add key="OutputBaseName" value="" />
+    <add key="OutputDirectory" value="D:\FoxifyOutput" />
+    <add key="DefaultPeriodMode" value="Monthly" />
+    <!-- =========================================================
+         8) STATISTIK / PERHITUNGAN PER HARI
+         
+         - StatFunction:
+             OnlyMerge -> tanpa agregasi, semua baris ditulis apa adanya (setelah filter/clean/seleksi kolom)
+             Sum       -> jumlahkan nilai numerik per hari
+             Average   -> rata-rata nilai numerik per hari
+             Min       -> nilai minimum per hari
+             Max       -> nilai maksimum per hari
+        ========================================================= -->
+    <add key="StatFunction" value="OnlyMerge" />
+    <!-- =========================================================
+         9) STREAMING & PERFORMA
+         
+         - FlushEveryNRows: writer akan flush per N baris (streaming, hemat memori).
+        ========================================================= -->
+    <add key="FlushEveryNRows" value="100" />
+    <!-- =========================================================
+         10) MEMORY & CLEANUP
+         
+         - ForceGCOnComplete: true untuk memaksa GC setelah selesai proses.
+        ========================================================= -->
+    <add key="ForceGCOnComplete" value="true" />
+    <add key="ClientSettingsProvider.ServiceUri" value="" />
+  </appSettings>
+  <!-- <startup>
+		<supportedRuntime version="v4.0" sku=".NETFramework,Version=v4.0.0"/>
+	</startup>-->
+  <system.web>
+    <membership defaultProvider="ClientAuthenticationMembershipProvider">
+      <providers>
+        <add name="ClientAuthenticationMembershipProvider" type="System.Web.ClientServices.Providers.ClientFormsAuthenticationMembershipProvider, System.Web.Extensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" serviceUri="" />
+      </providers>
+    </membership>
+    <roleManager defaultProvider="ClientRoleProvider" enabled="true">
+      <providers>
+        <add name="ClientRoleProvider" type="System.Web.ClientServices.Providers.ClientRoleProvider, System.Web.Extensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" serviceUri="" cacheTimeout="86400" />
+      </providers>
+    </roleManager>
+  </system.web>
+</configuration>

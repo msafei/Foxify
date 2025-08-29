@@ -1,0 +1,34 @@
+D:\Project\Code Project\DX Project\Foxify\Foxify\obj\Release\Foxify.csproj.AssemblyReference.cache
+D:\Project\Code Project\DX Project\Foxify\Foxify\obj\Release\Foxify.Forms.MainForm.resources
+D:\Project\Code Project\DX Project\Foxify\Foxify\obj\Release\Foxify.Properties.Resources.resources
+D:\Project\Code Project\DX Project\Foxify\Foxify\obj\Release\Foxify.csproj.GenerateResource.cache
+D:\Project\Code Project\DX Project\Foxify\Foxify\obj\Release\Foxify.csproj.CoreCompileInputs.cache
+D:\Project\Code Project\DX Project\Foxify\Foxify\bin\Release\Foxify.exe.config
+D:\Project\Code Project\DX Project\Foxify\Foxify\bin\Release\Foxify.exe
+D:\Project\Code Project\DX Project\Foxify\Foxify\bin\Release\Foxify.pdb
+D:\Project\Code Project\DX Project\Foxify\Foxify\bin\Release\DocumentFormat.OpenXml.dll
+D:\Project\Code Project\DX Project\Foxify\Foxify\obj\Release\Foxify.csproj.Up2Date
+D:\Project\Code Project\DX Project\Foxify\Foxify\obj\Release\Foxify.exe
+D:\Project\Code Project\DX Project\Foxify\Foxify\obj\Release\Foxify.pdb
+D:\Project\Code Project\DX Project\Foxify\Foxify\bin\Release\Foxify.exe.manifest
+D:\Project\Code Project\DX Project\Foxify\Foxify\bin\Release\Foxify.application
+D:\Project\Code Project\DX Project\Foxify\Foxify\obj\Release\Foxify.TrustInfo.xml
+D:\Project\Code Project\DX Project\Foxify\Foxify\obj\Release\Foxify.exe.manifest
+D:\Project\Code Project\DX Project\Foxify\Foxify\obj\Release\Foxify.application
+D:\Project\DX Project\Foxify\Foxify\bin\Release\Foxify.exe.config
+D:\Project\DX Project\Foxify\Foxify\bin\Release\Foxify.exe.manifest
+D:\Project\DX Project\Foxify\Foxify\bin\Release\Foxify.application
+D:\Project\DX Project\Foxify\Foxify\bin\Release\Foxify.exe
+D:\Project\DX Project\Foxify\Foxify\bin\Release\Foxify.pdb
+D:\Project\DX Project\Foxify\Foxify\bin\Release\DocumentFormat.OpenXml.dll
+D:\Project\DX Project\Foxify\Foxify\obj\Release\Foxify.csproj.AssemblyReference.cache
+D:\Project\DX Project\Foxify\Foxify\obj\Release\Foxify.Forms.MainForm.resources
+D:\Project\DX Project\Foxify\Foxify\obj\Release\Foxify.Properties.Resources.resources
+D:\Project\DX Project\Foxify\Foxify\obj\Release\Foxify.csproj.GenerateResource.cache
+D:\Project\DX Project\Foxify\Foxify\obj\Release\Foxify.csproj.CoreCompileInputs.cache
+D:\Project\DX Project\Foxify\Foxify\obj\Release\Foxify.TrustInfo.xml
+D:\Project\DX Project\Foxify\Foxify\obj\Release\Foxify.exe.manifest
+D:\Project\DX Project\Foxify\Foxify\obj\Release\Foxify.application
+D:\Project\DX Project\Foxify\Foxify\obj\Release\Foxify.csproj.Up2Date
+D:\Project\DX Project\Foxify\Foxify\obj\Release\Foxify.exe
+D:\Project\DX Project\Foxify\Foxify\obj\Release\Foxify.pdb
